@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رسالة إلى أسرتي 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --bg-card: #121a30;
+      --bg-card-soft: #18223d;
+      --gold: #f2c464;
+      --gold-light: #ffe4a3;
+      --gold-border: rgba(242, 196, 100, 0.32);
+      --text-main: #f4f6fc;
+      --text-muted: #b8c4de;
+      --ok-bg: rgba(46, 204, 113, 0.16);
+      --ok-border: #2ecc71;
+      --sad-bg: rgba(242, 196, 100, 0.16);
+      --sad-border: #f2c464;
+      --wa-green: #25d366;
+      --wa-dark: #128c7e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172347 0%, #0b1122 55%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Music Toggle */
+    .music-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    /* =====================
+       1. INTRO 3D SCREEN
+       ===================== */
+    .intro-card {
+      background: linear-gradient(160deg, #141e38, #0e1528);
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 46px 22px 38px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .orbit-scene {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 28px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 800px;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      will-change: transform;
+    }
+
+    .ring-1 {
+      border-top-color: var(--gold);
+      border-bottom-color: rgba(242, 196, 100, 0.3);
+      animation: spin3dA 6s linear infinite;
+    }
+
+    .ring-2 {
+      inset: 14px;
+      border-left-color: var(--gold-light);
+      border-right-color: rgba(255, 228, 163, 0.25);
+      animation: spin3dB 8s linear infinite;
+    }
+
+    .ring-3 {
+      inset: 28px;
+      border-top-color: rgba(242, 196, 100, 0.55);
+      border-left-color: rgba(242, 196, 100, 0.2);
+      animation: spinFlat 10s linear infinite;
+    }
+
+    @keyframes spin3dA {
+      0% { transform: rotateX(55deg) rotateY(15deg) rotateZ(0deg); }
+      100% { transform: rotateX(55deg) rotateY(15deg) rotateZ(360deg); }
+    }
+
+    @keyframes spin3dB {
+      0% { transform: rotateX(-55deg) rotateY(25deg) rotateZ(360deg); }
+      100% { transform: rotateX(-55deg) rotateY(25deg) rotateZ(0deg); }
+    }
+
+    @keyframes spinFlat {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .emblem-core {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #243563, #111a33);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: 0 0 32px rgba(242, 196, 100, 0.22);
+      animation: floatCore 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCore {
+      0%, 100% { transform: translateY(0) rotateY(-8deg); }
+      50% { transform: translateY(-6px) rotateY(8deg); }
+    }
+
+    .emblem-heart {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .emblem-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.25;
+    }
+
+    .intro-card.entering {
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      transform: scale(0.9) rotateY(25deg);
+      opacity: 0;
+    }
+
+    .intro-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .intro-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffe299, #eab141);
+      color: #101626;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(242, 196, 100, 0.34);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================
+       2. FAMILY HUB SCREEN
+       ===================== */
+    .hub-card {
+      background: linear-gradient(160deg, #141e38, #0e1528);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 28px 18px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hub-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hub-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.25rem;
+      color: var(--gold);
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+    }
+
+    .hub-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .member-btn {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 20px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .member-btn:last-child {
+      grid-column: span 2;
+      max-width: 260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .member-btn:active {
+      transform: scale(0.97);
+      background: #202d50;
+    }
+
+    .member-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .member-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .member-lock {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      background: rgba(242, 196, 100, 0.12);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    /* =====================
+       3. PIN MODAL
+       ===================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.86);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .pin-box {
+      width: 100%;
+      max-width: 340px;
+      background: #131c36;
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .pin-who {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .pin-hint-badge {
+      display: inline-block;
+      background: rgba(242, 196, 100, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .dot.filled {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .pin-error {
+      min-height: 22px;
+      color: #ff7675;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #1b2747;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key-btn:active {
+      background: var(--gold);
+      color: #101626;
+    }
+
+    .key-btn.action-key {
+      font-size: 0.95rem;
+      background: #151f3a;
+      color: var(--text-muted);
+    }
+
+    /* =====================
+       4. MESSAGE SCREEN
+       ===================== */
+    .letter-card {
+      background: linear-gradient(160deg, #141e38, #0e1528);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 24px 18px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .letter-head {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(242, 196, 100, 0.22);
+    }
+
+    .letter-emoji {
+      font-size: 2.3rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .letter-head h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+    }
+
+    .letter-body {
+      background: rgba(8, 13, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px 16px;
+      line-height: 2;
+      font-size: 1.03rem;
+      color: #eef2fb;
+      margin-bottom: 20px;
+    }
+
+    .letter-body p {
+      margin-bottom: 14px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hl {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .closing-quote {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(242, 196, 100, 0.1);
+      border-right: 3px solid var(--gold);
+      border-radius: 10px;
+      color: #fff6dc;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    /* Reply Box -> WhatsApp */
+    .reply-card {
+      background: #182340;
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 18px 15px;
+    }
+
+    .reply-sender-tag {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .reply-sender-tag strong {
+      color: var(--gold-light);
+    }
+
+    .reply-question {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: #111930;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-btn.selected-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #a9f5c6;
+    }
+
+    .status-btn.selected-sad {
+      background: var(--sad-bg);
+      border-color: var(--sad-border);
+      color: var(--gold-light);
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 98px;
+      background: #0d1428;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      resize: vertical;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .reply-textarea:focus {
+      border-color: var(--wa-green);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .send-feedback {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7bed9f;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .fallback-wa-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--gold-light);
+      text-decoration: underline;
+      font-size: 0.9rem;
+    }
+
+    /* =====================
+       5. HIDDEN LOCAL BACKUP INBOX
+       ===================== */
+    .admin-card {
+      background: #131c36;
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 22px 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-head h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .close-admin {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reply-item {
+      background: #0d1428;
+      border: 1px solid rgba(242, 196, 100, 0.25);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .reply-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reply-sender {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 1.02rem;
+    }
+
+    .reply-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .reply-text {
+      color: #eef2fb;
+      line-height: 1.75;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+
+    .reply-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: rgba(231, 76, 60, 0.18);
+      color: #ff8b80;
+      border: 1px solid rgba(231, 76, 60, 0.4);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .empty-inbox {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 10px;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-btn" id="musicBtn" type="button">
+    <span id="musicIcon">🔊</span>
+    <span id="musicText">الموسيقى شغالة</span>
+  </button>
+
+  <!-- SCREEN 1: 3D ROTATING INTRO -->
+  <section class="screen active" id="introScreen">
+    <div class="intro-card" id="introCard">
+      <div class="orbit-scene">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="emblem-core">
+          <div class="emblem-heart">🤍</div>
+          <div class="emblem-text">رسالة إلى<br />أسرتي</div>
+        </div>
+      </div>
+
+      <h1 class="intro-title">رسالة إلى أسرتي 🤍</h1>
+      <p class="intro-sub">
+        كلام طالع من القلب لكل واحد فيكم لوحده... ادخل واختار اسمك.
+      </p>
+      <button class="btn-primary" id="enterBtn" type="button">دخول ✨</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: FAMILY HUB -->
+  <section class="screen" id="hubScreen">
+    <div class="hub-card">
+      <div class="hub-header">
+        <h1 class="hub-title" id="secretTitle">رسالة إلى أسرتي 🤍</h1>
+        <p class="hub-subtitle">اختار اسمك وافتح رسالتك الخاصة</p>
+      </div>
+
+      <div class="members-grid" id="membersGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: PERSONAL MESSAGE -->
+  <section class="screen" id="letterScreen">
+    <div class="letter-card">
+      <button class="back-btn" id="backBtn" type="button">→ رجوع للأسماء</button>
+
+      <div class="letter-head">
+        <span class="letter-emoji" id="letterEmoji"></span>
+        <h2 id="letterTitle"></h2>
+      </div>
+
+      <div class="letter-body" id="letterBody"></div>
+
+      <div class="reply-card">
+        <div class="reply-sender-tag">الرسالة هتتبعت باسم: <strong id="replySenderName"></strong></div>
+        <div class="reply-question" id="replyQuestion">زعلان مني ولا لأ؟</div>
+        <div class="status-row">
+          <button type="button" class="status-btn" id="btnNotUpset">لا، مش زعلان 🤍</button>
+          <button type="button" class="status-btn" id="btnStillUpset">آه، لسه زعلان شوية</button>
+        </div>
+
+        <textarea
+          class="reply-textarea"
+          id="replyInput"
+          placeholder="اكتبلي رسالتك هنا بكل صراحة..."
+        ></textarea>
+
+        <button type="button" class="wa-btn" id="sendReplyBtn">إرسال الرسالة على واتساب 📲</button>
+        <div class="send-feedback" id="sendFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIN MODAL -->
+  <div class="modal-overlay" id="pinModal">
+    <div class="pin-box">
+      <div class="pin-who" id="pinWho"></div>
+      <div class="pin-hint-badge" id="pinHint">🔑 الباسورد الخاص بك: 0000</div>
+      <div class="pin-dots" id="pinDots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn action-key" data-key="cancel">إلغاء</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn action-key" data-key="del">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN LOCAL BACKUP INBOX -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="admin-card">
+      <div class="admin-head">
+        <h3>نسخة الردود على هذا الجهاز 📬</h3>
+        <button type="button" class="close-admin" id="closeAdminBtn">إغلاق</button>
+      </div>
+      <div id="adminRepliesList"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1) حط رقم الواتس بتاعك هنا بكود مصر (20) من غير + ولا مسافات
+    //    مثال: const MY_WHATSAPP_NUMBER = "201012345678";
+    //    لو سبته فاضي، واتساب هيفتح ويخليهم يختاروا اسمك ويبعتوا عادي
+    // =========================================================
+    const MY_WHATSAPP_NUMBER = "";
+
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "family_wa_replies_backup_v1";
+
+    // =========================================================
+    // 2) الأسماء والرسائل والأرقام السرية (تقدر تعدّل أي حاجة هنا)
+    // =========================================================
+    const FAMILY = [
+      {
+        id: "mama",
+        name: "ماما",
+        icon: "👑",
+        pin: "0000",
+        gender: "f",
+        title: "إلى ست الكل.. أمي الغالية",
+        paragraphs: [
+          "أول حاجة متزعليش مني، وحقك عليا دايماً إني بزعلك، بس والله العظيم غصب عني بسبب إن الواحد مضغوط الفترة دي ومش عارف يطلع اللي جواه صح.",
+          "عارف إني بقالي كتير مش بنتكلم زي الأول والخناق كتر بينا، وده واجعني جداً والله، لأن مفيش في الدنيا كلها حد يخاف عليا ولا يحبني قدك، وأنا من غير رضاكي ودعوتك مليش بركة في أي حاجة.",
+          "<span class='hl'>حاولي تستحمليني يا أمي</span> لما تلاقيني متعصب أو ساكت، ده مش قلة تقدير ليكي أبداً، إنتي فوق راسي وتاج على راس البيت كله. <span class='hl'>بوعدك من النهاردة هحاول على قد ما أقدر إني مش هزعلك تاني</span>، وهتلاقيني قريب منك وبسمع كلامك."
+        ],
+        closing: "ربنا يخليكي لينا يا أمي ويديكي الصحة وطولة العمر، ويفضل بيتنا منور بحسك وضحكتك ورضاكِ عليا دايماً 🤍👑"
+      },
+      {
+        id: "baba",
+        name: "بابا",
+        icon: "🌟",
+        pin: "0000",
+        gender: "m",
+        title: "إلى سندي وقدوتي.. بابا",
+        paragraphs: [
+          "يا بابا حابب أقولك متزعلش مني أبداً لو قصّرت في حقك أو ضايقتك في يوم، والله الواحد أوقات كتير بيبقى مضغوط ومش بيقصد يطلع منه أي حاجة تزعلك.",
+          "قلة الكلام والشد اللي حصل الفترة اللي فاتت مغيرتش أبداً من مكانتك عندي، إنت تعبت عشاننا كتير وشايل همّنا طول عمرك، ومهما كبرت هفضل محتاج لوجودك ونصيحتك ورضاك عني.",
+          "<span class='hl'>بوعدك يا بابا إن الفترة الجاية هتكون أحسن بكتير، ومش هزعلكم تاني</span> وهحاول دايماً أكون عند حسن ظنك وأرفع راسك."
+        ],
+        closing: "ربنا يبارك في عمرك وصحتك يا بابا ويديمك سند وضهر لينا طول العمر 🤍🌟"
+      },
+      {
+        id: "fatma",
+        name: "فاطمة (بطة)",
+        icon: "🌸",
+        pin: "0000",
+        gender: "f",
+        title: "إلى أختي الغالية.. بطة",
+        paragraphs: [
+          "عارفة يا بطة إني دايماً مزعلك، وحاسس إنك فاكرة إني مش بحبك ولا الكلام ده، وشايفاني متغير عليكي الفترة اللي فاتت.",
+          "فأنا مش هقولك غير <span class='hl'>متزعليش مني</span>.. والله إنتي غالية عندي جداً ومكانتك في قلبي كبيرة أوي حتى لو مش بعرف أعبّر، ولا عمري كرهتك ولا هكرهك، إنتي أختي وحبيبتي.",
+          "الضغوط والخناقات خلتني أبعد شوية وأتغير غصب عني، بس <span class='hl'>بوعدك مش هزعلك تاني</span>، وهتلاقيني دايماً في ضهرك وجنبك في أي وقت تحتاجيني فيه."
+        ],
+        closing: "ربنا يفرح قلبك دايماً يا بطة ويخليكي لينا وميحرمنيش من وجودك أبداً 🌸🤍"
+      },
+      {
+        id: "ahmed",
+        name: "أحمد",
+        icon: "🤝",
+        pin: "0000",
+        gender: "m",
+        title: "إلى أخويا.. أحمد",
+        paragraphs: [
+          "يا أحمد حابب أتكلم معاك بصراحة ومن غير أي شد: <span class='hl'>حاول تحترم أخوك الكبير</span>، مش لازم نوصل إننا نشد مع بعض ونتخانق على حاجات متستاهلش.",
+          "ولما بتلاقيني قاعد ساكت ومش برد، <span class='hl'>إوعى تفتكر إني ساكت عشان ضعيف</span>؛ أنا بسكت عشان إنت أخويا ومش عايز أخسرك ولا أقول كلمة تجرحك، لأن ربنا وحده يعلم غلاوتكم عندي قد إيه.",
+          "نفسي ننسى أي زعل فات، <span class='hl'>ونبقى إيد واحدة دايماً</span>، ومنزعلش بعض تاني أبداً، لأن في الآخر محدش ليه غير أخوه."
+        ],
+        closing: "ربنا يوفقك يا أحمد ويكرمك، ونفضل طول عمرنا إيد واحدة وضهر لبعض 🤝🤍"
+      },
+      {
+        id: "hamza",
+        name: "حمزة",
+        icon: "💫",
+        pin: "0000",
+        gender: "m",
+        title: "إلى شبيهي وأخويا.. حمزة",
+        paragraphs: [
+          "يا حمزة، <span class='hl'>أمي دايماً تقول إنك شبهي في كل حاجة</span>، ودي لوحدها مخلياك قريب من قلبي أوي وحاسس بيك أكتر من أي حد.",
+          "<span class='hl'>متزعلش مني لو زعلتك في يوم</span> أو شدّيت معاك أو قصّرت في الكلام معاك الفترة اللي فاتت، والله غلاوتك عندي كبيرة ومش عايز أي حاجة تفرق بينا.",
+          "<span class='hl'>بوعدك مش هزعلك تاني</span>، وعايزنا نفضل دايماً قريبين من بعض وسند لبعض في الحلوة والمرة."
+        ],
+        closing: "ربنا يحفظك يا حمزة ويوفقك في حياتك، ونفضل طول العمر سند لبعض 💫🤍"
+      }
+    ];
+
+    // =========================================================
+    // إدارة الشاشات والأحداث
+    // =========================================================
+    const introScreen = document.getElementById("introScreen");
+    const introCard = document.getElementById("introCard");
+    const hubScreen = document.getElementById("hubScreen");
+    const letterScreen = document.getElementById("letterScreen");
+    const membersGrid = document.getElementById("membersGrid");
+
+    const pinModal = document.getElementById("pinModal");
+    const pinWho = document.getElementById("pinWho");
+    const pinHint = document.getElementById("pinHint");
+    const pinDots = document.querySelectorAll("#pinDots .dot");
+    const pinError = document.getElementById("pinError");
+
+    const adminModal = document.getElementById("adminModal");
+    const adminRepliesList = document.getElementById("adminRepliesList");
+
+    let currentMember = null;
+    let pinMode = "member";
+    let enteredPin = "";
+    let selectedStatus = "";
+
+    // بناء كروت الـ 5 أفراد
+    FAMILY.forEach((member) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "member-btn";
+      btn.innerHTML = `
+        <span class="member-icon">${member.icon}</span>
+        <span class="member-name">${member.name}</span>
+        <span class="member-lock">🔒 افتح رسالتك</span>
+      `;
+      btn.addEventListener("click", () => openPinModal("member", member));
+      membersGrid.appendChild(btn);
+    });
+
+    function showScreen(screenEl) {
+      [introScreen, hubScreen, letterScreen].forEach((s) => s.classList.remove("active"));
+      screenEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      startPiano();
+      introCard.classList.add("entering");
+      setTimeout(() => {
+        showScreen(hubScreen);
+        introCard.classList.remove("entering");
+      }, 420);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showScreen(hubScreen);
+    });
+
+    // فتح الصندوق السري الاحتياطي (5 ضغطات سريعة على العنوان + 1234)
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    document.getElementById("secretTitle").addEventListener("click", () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openPinModal("admin", null);
+      } else {
+        secretTapTimer = setTimeout(() => {
+          secretTapCount = 0;
+        }, 1600);
+      }
+    });
+
+    // =========================================================
+    // شاشة الباسورد
+    // =========================================================
+    function openPinModal(mode, member) {
+      pinMode = mode;
+      currentMember = member;
+      enteredPin = "";
+      pinError.textContent = "";
+      updatePinDots();
+
+      if (mode === "member") {
+        pinWho.textContent = `${member.icon} رسالة ${member.name}`;
+        pinHint.style.display = "inline-block";
+        pinHint.textContent = `🔑 الباسورد الخاص بك: ${member.pin}`;
+      } else {
+        pinWho.textContent = "🔐 صندوق الردود السري";
+        pinHint.style.display = "none";
+      }
+
+      pinModal.classList.add("open");
+    }
+
+    function closePinModal() {
+      pinModal.classList.remove("open");
+      enteredPin = "";
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        dot.classList.toggle("filled", idx < enteredPin.length);
+      });
+    }
+
+    document.getElementById("keypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      const key = btn.dataset.key;
+
+      if (key === "cancel") {
+        closePinModal();
+        return;
+      }
+
+      if (key === "del") {
+        enteredPin = enteredPin.slice(0, -1);
+        pinError.textContent = "";
+        updatePinDots();
+        return;
+      }
+
+      if (enteredPin.length < 4) {
+        enteredPin += key;
+        pinError.textContent = "";
+        updatePinDots();
+
+        if (enteredPin.length === 4) {
+          setTimeout(checkPin, 140);
+        }
+      }
+    });
+
+    function checkPin() {
+      const targetPin = pinMode === "admin" ? ADMIN_PIN : currentMember.pin;
+      if (enteredPin === targetPin) {
+        closePinModal();
+        if (pinMode === "admin") {
+          openAdminInbox();
+        } else {
+          openMemberLetter(currentMember);
+        }
+      } else {
+        pinError.textContent = "الرقم السري غلط، جرب تاني";
+        enteredPin = "";
+        updatePinDots();
+      }
+    }
+
+    // =========================================================
+    // عرض رسالة الشخص وإرسال الرد على واتساب باسمه
+    // =========================================================
+    const btnNotUpset = document.getElementById("btnNotUpset");
+    const btnStillUpset = document.getElementById("btnStillUpset");
+    const replyQuestion = document.getElementById("replyQuestion");
+    const replySenderName = document.getElementById("replySenderName");
+    const replyInput = document.getElementById("replyInput");
+    const sendFeedback = document.getElementById("sendFeedback");
+
+    function openMemberLetter(member) {
+      document.getElementById("letterEmoji").textContent = member.icon;
+      document.getElementById("letterTitle").textContent = member.title;
+      replySenderName.textContent = `${member.name} ${member.icon}`;
+
+      const bodyHtml =
+        member.paragraphs.map((p) => `<p>${p}</p>`).join("") +
+        `<div class="closing-quote">${member.closing}</div>`;
+      document.getElementById("letterBody").innerHTML = bodyHtml;
+
+      if (member.gender === "f") {
+        replyQuestion.textContent = "زعلانة مني ولا لأ؟";
+        btnNotUpset.textContent = "لا، مش زعلانة 🤍";
+        btnStillUpset.textContent = "آه، لسه زعلانة شوية";
+        replyInput.placeholder = "اكتبيلي رسالتك هنا بكل صراحة...";
+      } else {
+        replyQuestion.textContent = "زعلان مني ولا لأ؟";
+        btnNotUpset.textContent = "لا، مش زعلان 🤍";
+        btnStillUpset.textContent = "آه، لسه زعلان شوية";
+        replyInput.placeholder = "اكتبلي رسالتك هنا بكل صراحة...";
+      }
+
+      // تصفير الخانة عشان لو أكتر من شخص بيستخدم نفس الموبايل
+      selectedStatus = "";
+      btnNotUpset.className = "status-btn";
+      btnStillUpset.className = "status-btn";
+      replyInput.value = "";
+      sendFeedback.style.display = "none";
+      sendFeedback.innerHTML = "";
+
+      showScreen(letterScreen);
+    }
+
+    btnNotUpset.addEventListener("click", () => {
+      selectedStatus = btnNotUpset.textContent;
+      btnNotUpset.className = "status-btn selected-ok";
+      btnStillUpset.className = "status-btn";
+    });
+
+    btnStillUpset.addEventListener("click", () => {
+      selectedStatus = btnStillUpset.textContent;
+      btnStillUpset.className = "status-btn selected-sad";
+      btnNotUpset.className = "status-btn";
+    });
+
+    function getReplies() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReplies(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    document.getElementById("sendReplyBtn").addEventListener("click", () => {
+      const text = replyInput.value.trim();
+      if (!selectedStatus && !text) {
+        sendFeedback.style.display = "block";
+        sendFeedback.style.color = "#ff8b80";
+        sendFeedback.textContent = "اختار زعلان ولا لأ، أو اكتب رسالة الأول 🤍";
+        return;
+      }
+
+      const statusText = selectedStatus || "بدون اختيار";
+      const messageText = text || "(بدون رسالة إضافية)";
+
+      // حفظ نسخة احتياطية على الجهاز أيضاً
+      const replies = getReplies();
+      replies.unshift({
+        id: Date.now(),
+        sender: currentMember.name,
+        icon: currentMember.icon,
+        status: statusText,
+        text: messageText,
+        time: new Date().toLocaleString("ar-EG", {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      });
+      saveReplies(replies);
+
+      // تجهيز نص رسالة الواتساب باسم الشخص تلقائياً
+      const waMessageLines = [
+        "💌 *رد من موقع (رسالة إلى أسرتي)*",
+        `👤 *المرسل:* ${currentMember.name} ${currentMember.icon}`,
+        `📌 *الحالة:* ${statusText}`,
+        "💬 *الرسالة:*",
+        messageText
+      ];
+      const encoded = encodeURIComponent(waMessageLines.join("\n"));
+      const cleanNumber = MY_WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+      const waUrl = cleanNumber
+        ? `https://wa.me/${cleanNumber}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+
+      // تصفير الخانة عشان الشخص اللي بعده يكتب براحته
+      replyInput.value = "";
+      selectedStatus = "";
+      btnNotUpset.className = "status-btn";
+      btnStillUpset.className = "status-btn";
+
+      sendFeedback.style.display = "block";
+      sendFeedback.style.color = "#7bed9f";
+      sendFeedback.innerHTML = `جاري تحويلك لواتساب باسم (${escapeHtml(currentMember.name)})... 🤍<br /><a class="fallback-wa-link" href="${waUrl}" target="_blank" rel="noopener noreferrer">لو واتساب مفتحش تلقائي اضغط هنا</a>`;
+
+      const win = window.open(waUrl, "_blank");
+      if (!win) {
+        window.location.href = waUrl;
+      }
+    });
+
+    // =========================================================
+    // صندوق النسخة الاحتياطية السري
+    // =========================================================
+    function openAdminInbox() {
+      renderAdminReplies();
+      adminModal.classList.add("open");
+    }
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminModal.classList.remove("open");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAdminReplies() {
+      const replies = getReplies();
+      if (replies.length === 0) {
+        adminRepliesList.innerHTML = `<div class="empty-inbox">لسه مفيش ردود متسجلة على الجهاز ده 🤍</div>`;
+        return;
+      }
+
+      adminRepliesList.innerHTML = replies
+        .map(
+          (r) => `
+          <div class="reply-item">
+            <div class="reply-item-top">
+              <span class="reply-sender">${r.icon} ${escapeHtml(r.sender)}</span>
+              <span class="reply-badge">${escapeHtml(r.status)}</span>
+            </div>
+            <div class="reply-text">${escapeHtml(r.text)}</div>
+            <div class="reply-meta">
+              <span>${escapeHtml(r.time)}</span>
+              <button type="button" class="del-btn" onclick="deleteReply(${r.id})">حذف</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.deleteReply = function (id) {
+      const updated = getReplies().filter((r) => r.id !== id);
+      saveReplies(updated);
+      renderAdminReplies();
+    };
+
+    // =========================================================
+    // موسيقى بيانو هادية
+    // =========================================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicText = document.getElementById("musicText");
+
+    function startPiano() {
+      musicBtn.style.display = "flex";
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch {
+        return;
+      }
+
+      musicPlaying = true;
+      updateMusicBtn();
+
+      const notes = [220, 261.63, 329.63, 440, 174.61, 220, 261.63, 349.23, 261.63, 329.63, 392, 523.25];
+      let step = 0;
+
+      function playNext() {
+        if (!musicPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.55);
+        step++;
+        musicTimer = setTimeout(playNext, 750);
+      }
+
+      clearTimeout(musicTimer);
+      playNext();
+    }
+
+    function updateMusicBtn() {
+      musicIcon.textContent = musicPlaying ? "🔊" : "🔇";
+      musicText.textContent = musicPlaying ? "الموسيقى شغالة" : "تشغيل الموسيقى";
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (musicPlaying) {
+        musicPlaying = false;
+        clearTimeout(musicTimer);
+        updateMusicBtn();
+      } else {
+        startPiano();
+      }
+    });
+  </script>
+</body>
+</html>
